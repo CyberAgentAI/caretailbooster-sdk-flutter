@@ -96,12 +96,16 @@ caretailbooster-sdk-flutter/
 │           ├── CaRetailBoosterView.kt          # Android ネイティブビュー
 │           └── CaRetailBoosterMethodCall.kt    # Android メソッドコール定義
 ├── ios/                                    # iOS プラットフォーム実装
-│   └── Classes/
-│       ├── CaRetailBoosterSdkPlugin.swift      # iOS プラグインメイン
-│       ├── SwiftUIViewFactory.swift            # iOS ビューファクトリ
-│       ├── SwiftUIView.swift                   # iOS SwiftUI ビュー
-│       ├── SwiftUIViewNotification.swift       # iOS 通知管理
-│       └── CaRetailBoosterMethodCallType.swift # iOS メソッドコール定義
+│   ├── caretailbooster_sdk.podspec             # CocoaPods 用
+│   └── caretailbooster_sdk/
+│       ├── Package.swift                       # Swift Package Manager 用
+│       └── Sources/caretailbooster_sdk/
+│           ├── CaRetailBoosterSdkPlugin.swift      # iOS プラグインメイン
+│           ├── SwiftUIViewFactory.swift            # iOS ビューファクトリ
+│           ├── SwiftUIView.swift                   # iOS SwiftUI ビュー
+│           ├── SwiftUIViewNotification.swift       # iOS 通知管理
+│           ├── CaRetailBoosterMethodCallType.swift # iOS メソッドコール定義
+│           └── Resources/PrivacyInfo.xcprivacy     # プライバシーマニフェスト
 ├── example/                                # サンプルアプリケーション
 │   ├── lib/
 │   │   └── main.dart                       # サンプルアプリのメイン
@@ -159,10 +163,10 @@ caretailbooster-sdk-flutter/
   - CaRetailBoosterView で Jetpack Compose UI を埋め込み
   - Maven 経由でネイティブ SDK 依存
   - 最小 API 24 以上が必要
-- **iOS** (`ios/Classes/`)
+- **iOS** (`ios/caretailbooster_sdk/Sources/caretailbooster_sdk/`)
   - Swift 実装、UiKitView 使用
   - SwiftUIView で iOS SDK のビューを埋め込み
-  - CocoaPods 経由でネイティブ SDK 依存
+  - CocoaPods（podspec）と Swift Package Manager（Package.swift）の両方でネイティブ SDK に依存する。バージョンは両方で揃える
   - iOS 13.0 以上が必要
 
 ### データフロー

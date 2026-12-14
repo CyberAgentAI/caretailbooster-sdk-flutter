@@ -50,6 +50,10 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  # Podfile で CaRetailBoosterSDK（CocoaPods trunk に無い）を直接指定しているため、SwiftPM を有効にすると SDK が二重に入るおそれがある。
+  # example は CocoaPods 経路の確認用とする。SwiftPM 経路で確認するときは、この設定と Podfile の CaRetailBoosterSDK の行を消す。
+  config:
+    enable-swift-package-manager: false
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

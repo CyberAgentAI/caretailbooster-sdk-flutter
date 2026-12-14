@@ -6,7 +6,8 @@ Pod::Spec.new do |s|
   s.license          = { :file => '../LICENSE' }
   s.author           = 'CyberAgent, Inc.'
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
+  s.source_files = 'caretailbooster_sdk/Sources/caretailbooster_sdk/**/*.swift'
+  s.resource_bundles = {'caretailbooster_sdk_privacy' => ['caretailbooster_sdk/Sources/caretailbooster_sdk/Resources/PrivacyInfo.xcprivacy']}
   s.dependency 'Flutter'
   s.dependency 'CaRetailBoosterSDK', '1.6.4'
   s.platform = :ios, '13.0'

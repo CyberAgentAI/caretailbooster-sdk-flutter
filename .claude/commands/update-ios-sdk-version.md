@@ -51,6 +51,12 @@ ios/caretailbooster_sdk.podspec のバージョンを更新:
 sed -i '' -E "s/s\.dependency 'CaRetailBoosterSDK', '[0-9]+\.[0-9]+\.[0-9]+'/s.dependency 'CaRetailBoosterSDK', '$new_version'/" ios/caretailbooster_sdk.podspec
 ```
 
+ios/caretailbooster_sdk/Package.swift のバージョンを更新（SwiftPM で使う場合はこちらが参照される）:
+
+```bash
+sed -i '' -E "s#(caretailbooster-sdk-ios\", exact: \")[0-9]+\.[0-9]+\.[0-9]+\"#\1$new_version\"#" ios/caretailbooster_sdk/Package.swift
+```
+
 example/ios/Podfile のバージョンを更新:
 
 ```bash
@@ -60,13 +66,13 @@ sed -i '' -E "s/:tag => '[0-9]+\.[0-9]+\.[0-9]+'/:tag => '$new_version'/" exampl
 変更内容を確認:
 
 ```bash
-git diff ios/caretailbooster_sdk.podspec example/ios/Podfile
+git diff ios/caretailbooster_sdk.podspec ios/caretailbooster_sdk/Package.swift example/ios/Podfile
 ```
 
 変更をコミット:
 
 ```bash
-git add ios/caretailbooster_sdk.podspec example/ios/Podfile
+git add ios/caretailbooster_sdk.podspec ios/caretailbooster_sdk/Package.swift example/ios/Podfile
 git commit -m "update ios sdk version to $new_version"
 ```
 

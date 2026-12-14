@@ -1,12 +1,13 @@
 Pod::Spec.new do |s|
   s.name             = 'caretailbooster_sdk'
-  s.version          = '2.0.1'
+  s.version          = '2.1.0'
   s.summary          = 'Flutter plugin for CaRetailBooster SDK'
   s.homepage         = 'https://github.com/CyberAgentAI/caretailbooster-sdk-flutter'
   s.license          = { :file => '../LICENSE' }
   s.author           = 'CyberAgent, Inc.'
   s.source           = { :path => '.' }
-  s.source_files = 'Classes/**/*'
+  s.source_files = 'caretailbooster_sdk/Sources/caretailbooster_sdk/**/*.swift'
+  s.resource_bundles = {'caretailbooster_sdk_privacy' => ['caretailbooster_sdk/Sources/caretailbooster_sdk/Resources/PrivacyInfo.xcprivacy']}
   s.dependency 'Flutter'
   s.dependency 'CaRetailBoosterSDK', '1.6.4'
   s.platform = :ios, '13.0'
